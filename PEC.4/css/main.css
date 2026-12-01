@@ -2,6 +2,7 @@
     font-family: 'Quantico';
     font-weight: 400;
     font-style: normal;
+    font-weight: 1em;
     font-display: swap;
     src: url('../fonts/quanticovdiecinuevelatinregular.woff2') format('woff2');
 }
@@ -183,35 +184,8 @@ header {
     transform: scale(1.2);
 }
 
-.favoritos {
-    color: var(--color-amarillo);
-}
-
-.buscar {
-    color: var(--color-azul);
-}
-
-.carrito {
-    color: var(--color-primario-accion);
-}
-
-.carrito:hover,
-.favoritos:hover,
-.buscar:hover {
-    background-color: var(--color-primario-accion);
-    color: var(--color-texto-negro);
-    transform: scale(1.1);
-    border-radius: 1rem;
-}
-
-.carrito:active,
-.favoritos:active,
-.buscar:active {
-    transform: scale(1.2);
-}
-
 /* __________________________________
-  |      CUERPO CARRUSEL             |
+  |          CUERPO CARRUSEL         |
   |----------------------------------|*/
 
 /* Dimensiones del los contenedores principales para los carruseles */
@@ -226,16 +200,18 @@ header {
 }
 
 /* Dimensiones y estilo de contenedores de los carruseles: populares y más vendidos. */
-.div__carruseldecaratulas {
+.div__carruselDeCaratulas {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 2rem;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     -ms-overflow-style: none;
     perspective: 1000px;
-    padding-inline: clamp(1rem, 15vw, 10rem);
+    padding-inline: clamp(0.5rem, 15vw, 10rem);
     flex: 1;
     min-width: 0;
     min-height: 60vh;
@@ -245,7 +221,7 @@ header {
     box-shadow: 4px 0px 15px var(--color-texto-negro);
 }
 
-.div__carruseldecaratulas::-webkit-scrollbar {
+.div__carruselDeCaratulas::-webkit-scrollbar {
     display: none;
 }
 
@@ -259,6 +235,11 @@ header {
     padding: 1rem;
     box-shadow: 0px 5px 5px var(--color-texto-negro)
 }
+
+.main__h2-mas-vendidos {
+    padding-inline: 2.4rem;
+}
+
 
 /* Dimensiones y estilos del contenedor de las caratulas*/
 .div__cuerpo-caratulas-botones {
@@ -275,7 +256,6 @@ header {
     width: clamp(10rem, 40vw, 20rem);
     height: auto;
     aspect-ratio: 1 / 1;
-    object-fit: cover;
     border-radius: 50%;
     box-shadow: 2px 3px 10px var(--color-texto-negro);
     cursor: pointer;
@@ -295,7 +275,7 @@ header {
     border-radius: 1rem;
 }
 
-h3 {
+.precioJuego {
     background-color: var(--color-primario-accion);
     padding: 0.7rem;
     text-align: center;
@@ -310,6 +290,7 @@ h3 {
     border-radius: 0 1rem 1rem 0;
     box-shadow: 0px 0px 10px var(--color-texto-negro);
     padding: 0.8rem;
+    cursor: pointer;
 }
 
 .cesta {
@@ -317,6 +298,7 @@ h3 {
     box-shadow: 10px 0px 10px var(--color-texto-negro);
     padding: 0.8rem;
     padding-inline: 18px;
+    cursor: pointer;
 }
 
 .comprar:hover,
@@ -327,6 +309,43 @@ h3 {
 
 .comprar:active,
 .cesta:active {
+    transform: scale(1.2);
+}
+
+.boton__left-populares,
+.boton__right-populares,
+.boton__left-masvendido,
+.boton__right-masvendido {
+    display: flex;
+    position: absolute;
+    font-size: 5em;
+    color: var(--color-primario-accion);
+    border-radius: 50%;
+    background: center;
+    cursor: pointer;
+}
+
+.boton__left-populares,
+.boton__left-masvendido {
+    left: 18rem;
+}
+
+.boton__right-populares,
+.boton__right-masvendido {
+    right: 3rem;
+}
+
+.boton__left-populares:hover,
+.boton__right-populares:hover,
+.boton__left-masvendido:hover,
+.boton__right-masvendido:hover {
+    transform: scale(1.1);
+}
+
+.boton__left-populares:active,
+.boton__right-populares:active,
+.boton__left-masvendido:active,
+.boton__right-masvendido:active {
     transform: scale(1.2);
 }
 
@@ -511,7 +530,7 @@ h3 {
     font-style: italic;
     color: var(--color-primario-accion);
     animation-name: color;
-    animation-duration: 2s;
+    animation-duration: 0.5s;
     animation-iteration-count: infinite;
     animation-timing-function: linear;
     animation-direction: alternate;
@@ -530,19 +549,19 @@ h3 {
         color: var(--color-primario-accion);
     }
 }
+
 /* Dimensiones y estilos de los Contenedores */
 .div__carrusel-juego-infantil,
 .div__carrusel-juego-accion,
 .div__carrusel-juego-terror {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    text-align: center;
+    gap: 2rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    perspective: 1000px;
-    padding-inline: clamp(1rem, 10vw, 10rem);
     width: 100%;
     min-height: 60vh;
     background-color: var(--color-fondo-secundario);
@@ -559,7 +578,6 @@ h3 {
     width: clamp(10rem, 40vw, 13rem);
     height: auto;
     aspect-ratio: 2 / 3;
-    object-fit: cover;
     box-shadow: 2px 3px 10px var(--color-texto-negro);
     cursor: pointer;
 }
@@ -616,8 +634,11 @@ h3 {
     grid-column: 1 / -1;
     display: flex;
     justify-content: center;
+    border-bottom: 1px solid;
 }
-
+.div__t-mas-jugados{
+    border-bottom: 1px solid;
+}
 /* Caja de la biblioteca de los juegos más jugados */
 .div__biblioteca-mas-jugados {
     display: flex;
@@ -634,7 +655,6 @@ h3 {
     max-width: 10rem;
     height: auto;
     aspect-ratio: 5 / 6;
-    object-fit: cover;
     box-shadow: 2px 3px 10px var(--color-texto-negro);
     cursor: pointer;
 }
@@ -854,10 +874,14 @@ h3 {
         border-radius: 2rem;
     }
 
-    .div__carruseldecaratulas {
+    .div__carruselDeCaratulas {
         flex: none;
-        width: 90%;
+        width: 97%;
         margin-right: 0;
+    }
+
+    .div__cuerpo-ca-bo {
+        text-align: center;
     }
 
     /* BIBLIOTECA */
@@ -907,6 +931,13 @@ h3 {
         justify-content: center;
     }
 
+    .boton__left-masvendido,
+    .boton__right-masvendido,
+    .boton__left-populares,
+    .boton__right-populares {
+        display: none;
+    }
+
 }
 
 @media(max-width: 600px) {
@@ -949,5 +980,26 @@ h3 {
         flex-direction: column;
         align-items: flex-start;
         gap: 1rem;
+    }
+
+    .boton__left-masvendido,
+    .boton__right-masvendido,
+    .boton__left-populares,
+    .boton__right-populares {
+        display: none;
+    }
+}
+
+@media(max-width: 380px) {
+    .div__carruselDeCaratulas {
+        flex: none;
+        width: 80%;
+        margin-right: 0;
+    }
+
+    .comprar:hover,
+    .cesta:hover {
+        background-color: var(--color-primario-accion);
+        transform: none;
     }
 }
