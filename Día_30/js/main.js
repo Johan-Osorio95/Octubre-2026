@@ -27,17 +27,10 @@ locationButton.addEventListener("click", () => {
     newWindow.location.href = "https://www.youtube.com";
 });
 
-
-document.querySelectorAll(".numeros").forEach((button) => {
-    button.addEventListener("click", () => {
-        const numeros2 = document.querySelectorAll("div");
-        numeros2.forEach((numero) => {
-            const randomNum = Math.floor(Math.random() * 100) + 1;
-            numero.textContent = randomNum;
-        });
-    });
-}); 
+//Haz una web con 5 <div> de 100px por 100px, numerados del 1 al 5 y un botón. 
+// Al pulsar el botón, cada div tiene que cambiar su número interior aleatoriamente (entre 1 y 100, por ejemplo).
 
 
 
-    
+
+
