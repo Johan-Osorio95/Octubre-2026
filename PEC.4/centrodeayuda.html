@@ -28,6 +28,14 @@
             <div class="banner__botones">
                 <a class="botonb" href="centrodeayuda.html" aria-current="page">Ayuda</a>
                 <a class="botonb" href="iniciosesion.html">Ingresar</a>
+                <div class="div__form">
+                    <form class="buscador" action="/buscar" method="get">
+                        <label class="label__buscador" for="search-input"></label>
+                        <input type="search" id="search-input" name="q" placeholder="Buscar...">
+                        <button class="boton__buscar" type="submit">
+                            <img class="buscador__lupa" src="images/lupa.png" alt="buscador"></button>
+                    </form>
+                </div>
             </div>
         </section>
     </div>
@@ -74,16 +82,21 @@
 
                     </fieldset>
 
+                    
                     <label class="formulario__label-comentario" for="comentarios">Detalla tu incidencia:</label>
                     <textarea id="comentarios" class="comentarios" name="comentario"></textarea>
-
+                    <form action="procesar.php" method="post" enctype="multipart/form-data">
+                        <label for="miArchivo">Selecciona un archivo:</label>
+                        <input type="file" id="miArchivo" name="miArchivo">
+                    </form>
+                    
                     <input class="boton" type="submit" value="Enviar">
 
-                    <img class="kratos" src="images/kratos.png" alt="kratos">
                 </form>
             </div>
         </div>
-
+        
+        <img class="kratos" src="images/kratos.png" alt="kratos">
     </main>
     <!-- FOOTER -->
 
@@ -131,11 +144,11 @@
             </a>
 
             <a class="footer__socialred" href="https://www.facebook.com" target="_blank">
-            <picture>
-                <source srcset="images/facebookwebp.webp" type="image/webp">
-                <img class="picture__imgenlace" src="images/facebookpng.png" alt="Facebook" title="Facebook"
-                    loading="lazy">
-            </picture>
+                <picture>
+                    <source srcset="images/facebookwebp.webp" type="image/webp">
+                    <img class="picture__imgenlace" src="images/facebookpng.png" alt="Facebook" title="Facebook"
+                        loading="lazy">
+                </picture>
             </a>
 
             <a class="footer__socialred" href="https://www.tiktok.com" target="_blank">
