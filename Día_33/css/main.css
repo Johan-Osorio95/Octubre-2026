@@ -69,3 +69,10 @@ button {
     width: 20rem;
     height: 20rem;
 }
+
+.divCreado {
+    width: 20rem;
+    height: 20rem;
+    background-color: blueviolet;
+    float: left;
+}
