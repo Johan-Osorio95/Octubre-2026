@@ -68,7 +68,7 @@ const evento = {
     invitados2: "Ozelot",
     invitados3: "Siomantis",
     invitados4: "Brock Ansiolitiko",
-    invitados5: "Rafael Lechowski"
+    invitados5: "Rafael Lechowski";
 };
 
 const { invitados1, invitados2, ...otrosartistas } = evento;
@@ -110,7 +110,7 @@ botonborrar.addEventListener("click", () => {
 
 let contar = 0;
 const conteo = document.getElementById("conteos");
-const botonconteo = document.getElementById("boton3");
+const botonconteo = document.querySelectorAll("boton3");
 
 botonconteo.addEventListener("click", () => {
     contar++;

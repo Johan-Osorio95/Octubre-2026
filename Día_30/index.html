@@ -10,19 +10,46 @@
 </head>
 
 <body>
-    <button class="open">Abrir</button>
-    <button class="move">Mover</button>
-    <button class="resize">Redimensionar</button>
-    <button class="location">Ubicación</button>
-    <button class="close">Cerrar</button>
+
+    <div>
+        <button class="open">Abrir</button>
+        <button class="move">Mover</button>
+        <button class="resize">Redimensionar</button>
+        <button class="location">Ubicación</button>
+        <button class="close">Cerrar</button>
+    </div>
 
     <div class="numeros">
-        <div class="num1">1</div>
-        <div class="num2">2</div>
-        <div class="num3">3</div>
-        <div class="num4">4</div>
-        <div class="num5">5</div>
-        <button class="cambiarN">Cambiar Número</button>
+        <div class="num">1</div>
+        <div class="num">2</div>
+        <div class="num">3</div>
+        <div class="num">4</div>
+        <div class="num">5</div>
+        <button id="cambiarN">Cambiar Número</button>
+    </div>
+
+    <div class="calculadora">
+
+        <label for="num1">Primer número:</label>
+        <input id="num1" type="number" placeholder="0">
+
+
+        <label for="operacion">Operaciones:</label>
+        <select name="operacion" id="operador">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select>
+
+        <label for="num2">Segundo número</label>
+        <input id="num2" type="number" placeholder="0">
+
+        <button id="operacion">Ejecutar</button>
+
+        <p id="resultado">Resultado:</p>
+
+
     </div>
 </body>
 

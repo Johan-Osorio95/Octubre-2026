@@ -7,9 +7,10 @@
 }
 body {
     font-family: Arial, sans-serif;
-    background-color: #f0f0f0;
+    background-color: #201c1c;
     display: flex;
     justify-content: center;
+    flex-direction: column;
     align-items: center;
     height: 100vh;
 }
@@ -23,7 +24,48 @@ div {
     font-size: 24px;
     margin: 10px;
     padding: 20px;
-    background-color: #fff;
-    border: 1px solid #ccc;
+    background-color: #3a3a3a;
+    border: 1px solid #000000;
     border-radius: 5px;
+}
+
+button {
+    background-color: transparent;
+    border-radius: 5px;
+    color: rgb(133, 134, 132);
+}
+
+button:hover {
+    transform: scale(1.1);
+    background-color:#000000;
+}
+button:active {
+    transform: scale(1.2);
+}
+
+.calculadora{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+label {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1em; 
+}
+p {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1em;
+}
+
+input {
+    font-size: 1em;
+    text-align: center;
+}
+
+select {
+    font-size: 1em;
+    color: red;
 }
