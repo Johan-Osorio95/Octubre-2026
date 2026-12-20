@@ -12,6 +12,7 @@
     --color-primario-accion: #AB0A0A;
     --color-primario-hover: #8d0808;
     --color-amarillo: #F4EF61;
+    --color-azul: #1016C3;
     --color-resaltar-rojo: #8b0000;
     --color-texto-negro: #000000;
     --color-texto-blanco: #FFFFFF;
@@ -279,8 +280,6 @@ body {
 .pict__caratulas:hover,
 .picture__b-caratulas:hover,
 .footer__enlace:hover,
-[class*="boton__left"]:hover,
-[class*="boton__right"]:hover,
 .div__botonEliminar:hover {
     transform: scale(1.01);
 }
@@ -289,12 +288,21 @@ body {
 .comprar:active,
 .cesta:active,
 .div__botonjugar:active,
-[class*="boton__left"]:active,
-[class*="boton__right"]:active,
 .div__botonEliminar:active {
     transform: scale(1.02);
 }
 
+
+[class*="boton__left"]:hover,
+[class*="boton__right"]:hover {
+    transform: scale(1.05);
+}
+
+
+[class*="boton__left"]:active,
+[class*="boton__right"]:active {
+    transform: scale(1.06);
+}
 .picture__caratulas:active {
     transform: scale(1.06);
 }
@@ -431,7 +439,7 @@ body {
     translate: 0 -50%;
     z-index: 1;
     font-size: clamp(3rem, 4vw, 5rem);
-    color: var(--color-primario-accion);
+    color: #8b0000bd;
     border-radius: 50%;
     background: none;
     cursor: pointer;
@@ -869,7 +877,7 @@ body {
 }
 
 .div__descuento {
-    background-color: #34cd34;
+    background-color: #27f4279a;
     position: absolute;
     top: -0.625rem;
     right: -0.625rem;
