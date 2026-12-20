@@ -1,0 +1,94 @@
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    background-color: burlywood;
+    padding: 2rem;
+    font-family:'Courier New', Courier, monospace;
+}
+
+.header__ul {
+    display: flex;
+    gap: 5rem;
+}
+
+.header__li  {
+    list-style: none;
+}
+
+.nav-button {
+    cursor: pointer;
+    padding: 0.5rem;
+}
+.nav-button:hover {
+    transform: scale(1.1);
+    background-color: rgb(223, 174, 109);
+}
+.nav-button:active {
+    transform: scale(1.2);
+}
+
+main {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 5rem;
+    padding: 5rem;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+}
+.section__formulario {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.2em;
+}
+
+.section__acercaDe{
+    text-align: center;
+}
+.form__boton {
+    padding: 0.6rem;
+    width: 5rem;
+    background-color: rgb(124, 228, 254);
+    font-family:'Courier New', Courier, monospace;
+    font-weight:bold ;
+    cursor: pointer;
+}
+
+.form__boton:hover {
+    transform: scale(1.1);
+    background-color: rgb(97, 159, 253);
+    color: rgb(126, 6, 6);
+}
+.form__boton:active {
+    transform: scale(1.2);
+}
+
+main section.active {
+    background-color: cornflowerblue;
+    color: rgb(0, 0, 0);
+    border-radius: 5px;
+    padding: 1rem;
+}
+.nav-button.active {
+    background-color: black;
+    color: beige;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+}

@@ -1,0 +1,78 @@
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+    height: 150vh;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3rem;
+}
+
+button {
+    cursor: pointer;
+    padding: 0.5rem;
+    color:antiquewhite;
+    background-color: black;
+}
+
+.div1 {
+    width: 10rem;
+    height: 10rem;
+    border: 1px solid;
+    transition: all 0.2 ease;
+    background-color: brown;
+    transition: all 0.8s ease;
+}
+
+.cuadrado {
+    background-color: black;
+    transform: rotate(45deg)
+}
+
+
+.div2 {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    width: 20rem;color: blue;
+}
+
+.texto {
+    color: rgb(0, 0, 0);
+    background-color: rgb(162, 30, 6);
+}
+
+.dimension {
+    border: 1px solid;
+    width: 10rem;
+    height: 10rem;
+    color: brown;
+    background-color: rgb(253, 253, 253);
+}
+
+.otro {
+    border: 2px solid;
+    width: 20rem;
+    height: 20rem;
+}
+
+.divBase {
+    background-color: black;
+    border: 1px solid;
+    width: 20rem;
+    height: 20rem;
+}
+
+.divCreado {
+    width: 20rem;
+    height: 20rem;
+    background-color: blueviolet;
+    float: left;
+}

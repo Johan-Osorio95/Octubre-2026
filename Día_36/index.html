@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang='es'>
+
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>JohanWeb</title>
+    <link rel='stylesheet' href='css/main.css'>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <h1>Página web</h1>
+
+        <nav role="tablist">
+
+            <ul class="header__ul">
+                <li class="header__li"><button role="tab" aria-selected="true" class="nav-button active"data-page="home">Inicio</button></li>
+                <li class="header__li"><button role="tab" aria-selected="false" class="nav-button"data-page="about">Acerca de</button></li>
+                <li class="header__li"><button role="tab" aria-selected="false" class="nav-button"data-page="contact">Contacto</button></li>
+            </ul>
+            
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="active" aria-hidden="false">
+            <h2>Bienvenido</h2>
+            <p>Esta es una página de ejemplo creada para demostrar la estructura básica de un documento HTML.</p>
+        </section>
+
+        <section class="section__acercaDe" id="about" aria-hidden="true">
+            <h2>Acerca de</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia autem optio repellendus iste hic
+                laboriosam iusto, reprehenderit esse suscipit quasi labore aperiam id magni libero, maxime possimus
+                nobis aspernatur est?</p>
+        </section>
+
+        <section class="section" aria-hidden="true">
+            <h2>Contacto</h2>
+            <form class="section__formulario">
+                <label for="name" aria-placeholder="Name">Nombre</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email" aria-placeholder="Email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message" aria-placeholder="Message">Mensaje</label>
+                <textarea name="message" id="message" aria-placeholder="Message" required></textarea>
+
+                <button class="form__boton" type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>
