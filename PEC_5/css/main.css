@@ -1,0 +1,1266 @@
+@font-face {
+    font-family: 'Quantico';
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url('../fonts/quanticovdiecinuevelatinregular.woff2') format('woff2');
+}
+
+:root {
+    --color-fondo-principal: #CAD5E2;
+    --color-fondo-secundario: #8493A9;
+    --color-primario-accion: #AB0A0A;
+    --color-primario-hover: #8d0808;
+    --color-amarillo: #F4EF61;
+    --color-resaltar-rojo: #8b0000;
+    --color-texto-negro: #000000;
+    --color-texto-blanco: #FFFFFF;
+    --sombra-caratula: 0.125rem 0.1875rem 0.625rem var(--color-texto-negro);
+    --transicion-rapida: 0.3s;
+}
+
+html {
+    font-size: clamp(100%, 0.25rem + 0.625vw, 200%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+}
+
+:focus-visible {
+    outline: 0.1rem solid var(--color-resaltar-rojo);
+    outline-offset: 0.1rem;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--color-fondo-principal);
+    font-family: 'Quantico', sans-serif;
+    font-weight: 400;
+}
+
+.label__buscador {
+    position: absolute;
+    width: 0.0625rem;
+    height: 0.0625rem;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- PÁGINA: INICIO / BANNER ---------- */
+
+.banner {
+    position: relative;
+    height: 50vh;
+    background-image: url("../images/bannergodofwar.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.banner__section {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    padding: 2rem;
+    font-family: 'Quantico', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    width: 100%;
+    height: 100%;
+    background-color: #000a;
+}
+
+.banner__section>* {
+    width: 33.33%;
+    display: flex;
+}
+
+.banner__h1 {
+    font-weight: 400;
+    font-size: clamp(1.5rem, 5vw, 5rem);
+    text-shadow: 0 0 0.625rem var(--color-texto-negro);
+    color: var(--color-texto-blanco);
+    justify-content: center;
+    align-self: center;
+}
+
+.banner__logo {
+    width: clamp(3.5rem, 8vw, 12rem);
+}
+
+.banner__botones {
+    gap: 1rem;
+    justify-content: end;
+}
+
+.botonb {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    color: whitesmoke;
+    padding: 0.5rem 1rem;
+    background-color: black;
+    box-shadow: 0 0.2rem 0.5rem var(--color-texto-negro);
+    cursor: pointer;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    transition: transform var(--transicion-rapida), background-color var(--transicion-rapida);
+}
+
+.botonb:hover {
+    background-color: var(--color-texto-negro);
+    transform: scale(1.1);
+}
+
+.botonb:active {
+    transform: scale(1.2);
+}
+
+.buscador {
+    display: flex;
+}
+
+.search-input {
+    background-color: var(--color-texto-negro);
+    color: var(--color-fondo-secundario);
+    border-radius: 2rem 0 0 2rem;
+    border: 0.0625rem solid var(--color-texto-negro);
+    padding: 0.5rem;
+}
+
+.div__form {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.boton__buscar {
+    padding: 0.1rem;
+    background-color: var(--color-texto-negro);
+    border-radius: 0 2rem 2rem 0;
+    cursor: pointer;
+}
+
+.boton__buscar:hover {
+    transform: scale(1.1);
+}
+
+.boton__buscar:active {
+    transform: scale(1.2);
+}
+
+.buscador__lupa {
+    max-width: none;
+    width: 2rem;
+}
+
+.buscador__lupa circle,
+.buscador__lupa line {
+    fill: none;
+    stroke: var(--color-resaltar-rojo);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* ---------- HEADER ---------- */
+
+.header {
+    box-shadow: 0 0 1rem 0.2rem var(--color-texto-negro);
+    position: sticky;
+    z-index: 100;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+}
+
+.header__nav {
+    background-color: #fffc;
+    width: 100%;
+}
+
+.header__toggle {
+    display: none;
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1.5rem;
+    color: var(--color-texto-blanco);
+    background-color: var(--color-texto-negro);
+    cursor: pointer;
+}
+
+.header__ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: clamp(1rem, 2vw, 3rem);
+    list-style: none;
+    gap: clamp(0.5rem, 1vw, 2rem);
+}
+
+.header__a {
+    display: inline-block;
+    color: var(--color-texto-negro);
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    text-decoration: none;
+    padding: 0.6rem;
+    transition: transform var(--transicion-rapida), background-color var(--transicion-rapida);
+}
+
+.header__a[aria-current="page"],
+.botonb[aria-current="page"],
+.header__a:hover,
+.header__a:focus-visible {
+    color: var(--color-texto-blanco);
+    background-color: var(--color-texto-negro);
+    box-shadow: 0 0.2rem 0.5rem var(--color-texto-negro);
+    font-weight: bold;
+}
+
+.header__a:hover,
+.header__a:focus-visible {
+    transform: scale(1.1);
+}
+
+.header__a:active {
+    transform: scale(1.2);
+}
+
+.header__toggle:hover {
+    background-color: var(--color-fondo-secundario);
+}
+
+.header__toggle:active {
+    background-color: var(--color-resaltar-rojo);
+}
+
+.carrito {
+    position: relative;
+}
+
+.carrito__conteo {
+    position: absolute;
+    width: 2rem;
+    text-align: center;
+    background-color: var(--color-primario-accion);
+    border-radius: 1rem;
+    padding: 0.2rem;
+    color: #000000;
+    bottom: 2rem;
+    left: 4rem;
+    font-size: 0.8em;
+    box-shadow: 0 0 0.125rem var(--color-texto-negro);
+}
+
+/* ---------- EFECTOS HOVER Y ACTIVE COMPARTIDOS ---------- */
+
+.comprar:hover,
+.cesta:hover,
+.div__botonjugar:hover {
+    background-color: var(--color-primario-accion);
+    transform: scale(1.1);
+}
+
+.pict__caratulas:hover,
+.picture__b-caratulas:hover,
+.footer__enlace:hover,
+[class*="boton__left"]:hover,
+[class*="boton__right"]:hover,
+.div__botonEliminar:hover {
+    transform: scale(1.01);
+}
+
+.pict__caratulas:active,
+.comprar:active,
+.cesta:active,
+.div__botonjugar:active,
+[class*="boton__left"]:active,
+[class*="boton__right"]:active,
+.div__botonEliminar:active {
+    transform: scale(1.02);
+}
+
+.picture__caratulas:active {
+    transform: scale(1.06);
+}
+
+/* ---------- CARRUSELES ---------- */
+
+
+
+.main__carrusel-juegos-populares,
+.main__carrusel-mas-vendidos {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 1rem;
+    background-color: var(--color-fondo-secundario);
+    padding: 1.875rem 0;
+}
+
+.main__carrusel-mas-vendidos {
+    background-color: var(--color-fondo-principal);
+}
+
+.div__carruselDeCaratulas,
+.div__carrusel-juego-infantil,
+.div__carrusel-juego-accion,
+.div__carrusel-juego-terror {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex: 1;
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.div__carruselDeCaratulas {
+    scroll-behavior: smooth;
+    min-width: 0;
+    padding: 1rem 4rem 2rem 4rem;
+}
+
+.div__carrusel-juego-infantil,
+.div__carrusel-juego-accion,
+.div__carrusel-juego-terror {
+    text-align: center;
+    width: 100%;
+    padding: 1rem 0;
+}
+
+.div__carrusel-juego-accion {
+    background-color: var(--color-fondo-secundario);
+}
+
+.div__carruselDeCaratulas::-webkit-scrollbar,
+.div__carrusel-juego-infantil::-webkit-scrollbar,
+.div__carrusel-juego-accion::-webkit-scrollbar,
+.div__carrusel-juego-terror::-webkit-scrollbar {
+    display: none;
+}
+
+.main__h2-juegos-populares,
+.main__h2-mas-vendidos {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+}
+
+.main__h2-mas-vendidos {
+    padding: 1rem 2.4rem;
+}
+
+.div__cuerpo-caratulas-botones,
+.div__cuerpo-ca-bo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.picture__caratulas,
+.pict__caratulas,
+.picture__b-caratulas {
+    height: auto;
+    object-fit: cover;
+    box-shadow: var(--sombra-caratula);
+    cursor: pointer;
+    transition: transform var(--transicion-rapida) ease-in-out;
+}
+
+.picture__caratulas {
+    width: clamp(10rem, 40vw, 20rem);
+    aspect-ratio: 1 / 1;
+}
+
+.div__cuerpo-botones {
+    display: flex;
+    border-radius: 1rem;
+}
+
+.precioJuego {
+    background-color: var(--color-primario-accion);
+    padding: 0.7rem;
+    text-align: center;
+}
+
+.carruselboton {
+    background-color: var(--color-texto-negro);
+    font-size: 1rem;
+    color: white;
+}
+
+.comprar {
+    border-radius: 0 1rem 1rem 0;
+    padding: 0.8rem;
+    cursor: pointer;
+}
+
+.cesta {
+    border-radius: 1rem 0 0 1rem;
+    padding: 0.8rem 1.125rem;
+    cursor: pointer;
+}
+
+[class*="boton__left"],
+[class*="boton__right"] {
+    display: flex;
+    position: absolute;
+    top: 55%;
+    translate: 0 -50%;
+    z-index: 1;
+    font-size: clamp(3rem, 4vw, 5rem);
+    color: var(--color-primario-accion);
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+}
+
+[class*="boton__left"] {
+    left: 0;
+}
+
+[class*="boton__right"] {
+    right: 0;
+}
+
+/* -------- REPRODUCTOR DE VIDEO EN CARATULAS ------- */
+
+.video__ver {
+    position: relative;
+    width: fit-content;
+}
+
+.video__ver .main__picture {
+    display: block;
+}
+
+.video-ver__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.video__ver:hover .video-ver__video {
+    opacity: 1;
+}
+
+/* ---------- PÁGINAS: CENTRO DE AYUDA E INICIO DE SESIÓN ---------- */
+
+.main__iniciosesion,
+.main__centro-de-ayuda {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.main__h2-centro-de-ayuda,
+.main__h2-inicio {
+    border-bottom: 0.0625rem solid;
+}
+
+.div__formulario {
+    display: flex;
+    align-items: center;
+    width: min(100%, 36rem);
+}
+
+.div__cuerpo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+    padding: 1rem;
+    margin: clamp(1rem, 4vw, 4rem);
+}
+
+.botones__in-se {
+    display: flex;
+    justify-content: space-between;
+    gap: clamp(1rem, 5vw, 5rem);
+    align-items: center;
+}
+
+.formulario {
+    display: contents;
+}
+
+.formulario__campo-de-texto,
+.comentarios {
+    box-shadow: 0 0 0.3125rem var(--color-texto-negro);
+}
+
+.formulario__campo-de-texto {
+    padding: 0.4rem;
+    width: 100%;
+    max-width: 30rem;
+    border-radius: 1rem;
+    font-size: 1.2em;
+    background-color: var(--color-texto-negro);
+    color: var(--color-fondo-secundario);
+}
+
+.formulario__label-comentario {
+    display: flex;
+    margin: 1rem 0 0;
+}
+
+.comentarios {
+    width: 100%;
+    height: 4rem;
+    resize: none;
+    background-color: var(--color-texto-negro);
+    color: var(--color-fondo-secundario);
+}
+
+.miArchivo {
+    border-radius: 5px;
+    background-color: var(--color-texto-negro);
+    color: var(--color-fondo-secundario);
+}
+
+.formulario__boton {
+    color: var(--color-texto-blanco);
+    background-color: var(--color-texto-negro);
+    box-shadow: 0 0.2rem 0.5rem var(--color-texto-negro);
+    font-weight: bold;
+    width: 5rem;
+    height: 2rem;
+    cursor: pointer;
+}
+
+.formulario__boton:hover {
+    transform: scale(1.1);
+    background-color: var(--color-fondo-secundario);
+}
+
+.formulario__boton:active {
+    transform: scale(1.2);
+}
+
+.formulario__error {
+    color: var(--color-resaltar-rojo);
+    font-weight: bold;
+}
+
+.formulario__exito {
+    color: var(--color-azul);
+    font-weight: bold;
+}
+
+.formulario__campo--error {
+    box-shadow: 0 0 0.3150rem 0.150rem var(--color-primario-accion);
+}
+
+.div__fieldset {
+    display: flex;
+    flex-direction: column;
+}
+
+.marcusinicia,
+.kratos,
+.itt-inicio {
+    position: absolute;
+    pointer-events: none;
+}
+
+.marcusinicia {
+    width: 22rem;
+    right: 10rem;
+    top: -8rem;
+}
+
+.kratos {
+    width: 22rem;
+    left: 0;
+    bottom: -5rem;
+}
+
+.itt-inicio {
+    width: 16rem;
+    left: 10rem;
+    top: 4.5rem;
+}
+
+/* ------- PREGUNTAS FRECUENTES -------- */
+
+.acordeon {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background-color: #cad5e2;
+}
+
+.acordeon__item {
+    padding: 0.5rem 1rem;
+    background-color: #0000001a;
+    border-radius: 0.5rem;
+}
+
+.acordeon__resumen {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.acordeon__item[open] .acordeon__resumen {
+    color: var(--color-primario-accion);
+}
+
+.acordeon__texto {
+    padding: 0.5rem 0;
+}
+
+
+
+/* ---------- PÁGINAS: GÉNEROS Y GRATIS ---------- */
+
+.main__carrusel-juegos-infantiles,
+.main__carrusel-juegos-accion,
+.main__carrusel-juegos-terror {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    flex-direction: column;
+    gap: 2rem;
+    margin: 5rem 0 0;
+    min-height: 60vh;
+    position: relative;
+}
+
+.h2__gratuitos {
+    font-size: 0.6em;
+    font-style: italic;
+    color: var(--color-primario-accion);
+    animation-name: color;
+    animation-duration: 0.5s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-direction: alternate;
+}
+
+@keyframes color {
+    0% {
+        color: var(--color-fondo-principal);
+    }
+
+    50% {
+        color: var(--color-primario-accion);
+    }
+
+    100% {
+        color: var(--color-primario-accion);
+    }
+}
+
+.boton__leftInfantil {
+    left: 5rem;
+}
+
+.boton__rightInfantil {
+    right: 5rem;
+}
+
+.pict__caratulas {
+    width: clamp(13rem, 40vw, 16rem);
+    aspect-ratio: 2 / 3;
+}
+
+/* ---------- PÁGINA: BIBLIOTECA ---------- */
+
+.main__biblioteca {
+    display: grid;
+    grid-template-columns: 3fr 1fr 3fr;
+    margin: clamp(1rem, 4vw, 3rem);
+    gap: clamp(1rem, 4vw, 3rem);
+}
+
+.div__biblioteca-h1 {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+}
+
+.div__h1-biblioteca {
+    background-color: var(--color-fondo-secundario);
+    border-radius: 3rem;
+    padding: 2rem 4rem;
+}
+
+.div__biblioteca-tus-juegos,
+.div__biblioteca-favoritos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-content: start;
+    gap: 1.2rem;
+    text-align: center;
+}
+
+.div__h3-tus-juegos,
+.div__h3-favoritos {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    border-bottom: 0.0625rem solid;
+}
+
+.div__t-mas-jugados {
+    border-bottom: 0.0625rem solid;
+}
+
+.div__biblioteca-mas-jugados {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 5rem 0 0;
+    gap: 5rem;
+    text-align: center;
+}
+
+.picture__b-caratulas {
+    width: 100%;
+    max-width: 18rem;
+    aspect-ratio: 5 / 6;
+}
+
+.div__botonE {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.div__botonEliminar {
+    background-color: var(--color-primario-accion);
+    font-size: 0.8rem;
+    padding: 0 0.2rem;
+    cursor: pointer;
+    border-radius: 5px 5px 0px 0;
+}
+
+.div__botonjugar {
+    background-color: #000000;
+    font-size: 1rem;
+    padding: 0.1rem 0.5rem;
+    color: white;
+    border-radius: 3px;
+}
+
+.div__cuerpo-bbotones {
+    display: flex;
+}
+
+/* ---------- PÁGINA: CARRITO ---------- */
+
+.div__carrito {
+    position: relative;
+}
+
+.lista__carrito {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 50rem;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+.carrito-juegos {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #0000001a;
+}
+
+.botonEliminarCarrito {
+    font-size: 0.6rem;
+    padding: 0.5rem;
+    background-color: brown;
+    position: absolute;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+    box-shadow: 0 0.0625rem 0.1875rem black;
+}
+
+.botonEliminarCarrito:hover {
+    transform: scale(1.1);
+}
+
+.botonEliminarCarrito:active {
+    transform: scale(1.2);
+}
+
+.carrito-juegos__img {
+    width: 7.5rem;
+    height: 9.375rem;
+    object-fit: cover;
+    border-radius: 0.375rem;
+}
+
+.carrito-juegos h2 {
+    flex: 1;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.div__carrito-h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 0 0 0;
+}
+
+.div__saldos {
+    display: flex;
+    gap: 1rem 5rem;
+    justify-content: center;
+    font-size: 1.2em;
+    flex-wrap: wrap;
+}
+
+.total {
+    color: var(--color-azul);
+}
+
+.subtotal {
+    color: var(--color-primario-hover);
+}
+
+.descuento {
+    color: green;
+}
+
+.saldos__section {
+    border-radius: 0.5rem;
+    background-color: #00000017;
+    padding: 0.5rem;
+    border: none;
+}
+
+.precio {
+    background-color: var(--color-fondo-principal);
+    padding: 0.5rem;
+}
+
+.div__descuento {
+    background-color: #34cd34;
+    position: absolute;
+    top: -0.625rem;
+    right: -0.625rem;
+    z-index: 1;
+    font-size: 2em;
+    border-radius: 0.3125rem;
+}
+
+/* ---------- LIGHTBOX ---------- */
+
+.lightbox {
+    margin: auto;
+    padding: 0;
+    max-width: 95vw;
+    max-height: 95vh;
+    background: none;
+    overflow: visible;
+}
+
+.lightbox::backdrop {
+    background-color: #000000d9;
+}
+
+.lightbox__figura {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-texto-blanco);
+}
+
+.lightbox__img {
+    width: auto;
+    max-width: 90vw;
+    max-height: 80vh;
+    object-fit: contain;
+    box-shadow: var(--sombra-caratula);
+}
+
+.lightbox__cerrar {
+    position: absolute;
+    top: -2.5rem;
+    right: 0;
+    padding: 0.2rem 0.8rem;
+    font-size: 1.5rem;
+    color: var(--color-texto-blanco);
+    background-color: var(--color-primario-accion);
+    cursor: pointer;
+}
+
+/* ---------- FOOTER ---------- */
+
+.footer {
+    margin: 5rem 0 0;
+    box-shadow: 0.3125rem 0 1rem gray;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-flow: column;
+    background-color: var(--color-fondo-secundario);
+}
+
+.footer__div {
+    text-align: center;
+    align-items: center;
+    color: var(--color-texto-negro);
+    padding: 1.25rem;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+}
+
+.footer__informativo {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: 1rem;
+    align-items: start;
+}
+
+.footer__titulo-informacion-legal {
+    font-size: 1.5rem;
+}
+
+.footer__enlace {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--color-texto-negro);
+    font-size: 1.2em;
+    padding: 0.4rem;
+    transform: scale(1.1);
+}
+
+.footer__enlace:hover {
+    color: var(--color-azul);
+    transform: scale(1.2);
+}
+
+.logotipo {
+    grid-column: 2 / 4;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem 1.25rem 1.25rem;
+    font-size: 2rem;
+}
+
+.footer__mapa {
+    width: 12rem;
+    height: 6rem;
+    border-radius: 5px;
+    box-shadow: 0 0 5px var(--color-texto-negro);
+}
+
+.footer__logo {
+    transition: transform 2s;
+    width: 26%;
+}
+
+.footer__logo:hover {
+    transform: rotate(360deg);
+}
+
+.derechosreservados {
+    grid-column: 1 / 5;
+    grid-row: 3;
+    font-size: 1.2rem;
+    padding: 1.25rem 1.25rem 4rem;
+}
+
+.footer__p {
+    border-top: 0.0625rem solid var(--color-texto-negro);
+    padding: 0.625rem 0 0;
+}
+
+.footer__logoRedSocial {
+    display: flex;
+}
+
+.redsocial {
+    grid-column: 4 / 5;
+    grid-row: 1 / 3;
+    padding: 3rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    position: relative;
+}
+
+.footer__titulosiguenos {
+    font-size: 1.5rem;
+    padding: 0 0 0.3125rem;
+}
+
+.picture__imgenlace {
+    width: clamp(2rem, 8vw, 3rem);
+    cursor: pointer;
+    transition: transform 2s;
+}
+
+.picture__imgenlace:hover {
+    transform: scale(1.05) rotate(360deg);
+}
+
+.picture__imgenlace:active {
+    transform: scale(1.1);
+}
+
+.footer__socialred {
+    display: flex;
+    gap: 1rem;
+}
+
+
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1280px),
+(min-width: 2560px) {
+
+    .marcusinicia,
+    .kratos,
+    .itt-inicio {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .header__toggle {
+        display: block;
+    }
+
+    .header__ul {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .header__ul--abierto {
+        display: flex;
+    }
+
+    .banner__h1 {
+        padding: 0 0 8rem;
+    }
+
+    .banner__botones {
+        flex-direction: column-reverse;
+        align-items: end;
+    }
+
+    .main__carrusel-juegos-populares,
+    .main__carrusel-mas-vendidos {
+        gap: 2rem;
+    }
+
+    .div__carruselDeCaratulas {
+        flex: none;
+        width: 97%;
+        margin: 0;
+    }
+
+    .div__cuerpo-ca-bo {
+        text-align: center;
+    }
+
+    .main__biblioteca {
+        grid-template-columns: 1fr;
+    }
+
+    .div__biblioteca-mas-jugados {
+        margin: 0;
+        gap: 2rem;
+    }
+
+    .div__h1-biblioteca {
+        padding: 1.5rem 2rem;
+    }
+
+    .footer {
+        grid-template-columns: 1fr;
+        grid-auto-flow: row;
+    }
+
+    .footer__informativo,
+    .logotipo,
+    .redsocial,
+    .derechosreservados {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .footer__enlace {
+        text-decoration: underline;
+        padding: 1rem 0 0 5rem;
+    }
+
+    .footer__informativo {
+        display: block;
+        padding: 1rem;
+    }
+
+    .logotipo {
+        align-items: center;
+        font-size: 1.5rem;
+    }
+
+    .footer__logo {
+        border-radius: 50%;
+        width: clamp(4rem, 12vw, 7.5rem);
+        box-shadow: 0 0 2.5rem var(--color-texto-negro);
+        transition: transform 2s;
+    }
+
+    .redsocial {
+        padding: 1rem 0;
+        gap: 0.5rem;
+    }
+
+    .footer__socialred {
+        justify-content: center;
+    }
+
+    [class*="boton__left"],
+    [class*="boton__right"] {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .banner__section {
+        justify-content: center;
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .banner__h1 {
+        padding: 18rem 0rem 0rem 8rem;
+    }
+
+    .banner__botones {
+
+        width: 100%;
+        gap: 0.6rem;
+    }
+
+    .div__form {
+        display: flex;
+        grid-column: 2;
+    }
+
+    .banner__logo {
+        transform: translateX(0%);
+    }
+
+    .div__biblioteca-tus-juegos,
+    .div__biblioteca-favoritos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer__informativo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer__enlace {
+        text-decoration: underline;
+        padding: 0;
+    }
+}
+
+@media (max-width: 450px) {
+    .div__carruselDeCaratulas {
+        width: 80%;
+    }
+
+    .comprar:hover,
+    .cesta:hover {
+        background-color: var(--color-primario-accion);
+        transform: none;
+    }
+
+    .search-input {
+        width: 5rem;
+    }
+
+    .botones__in-se {
+        flex-wrap: nowrap;
+        text-align: center;
+    }
+}
+
+@media (min-width: 1921px) {
+    .picture__caratulas {
+        width: clamp(20rem, 16vw, 32rem);
+    }
+
+    .pict__caratulas {
+        width: clamp(16rem, 12vw, 24rem);
+    }
+
+    .main__h2-juegos-populares,
+    .main__h2-mas-vendidos,
+    .main__h2-juegos-infantiles,
+    .main__h2-juegos-accion,
+    .main__h2-juegos-terror,
+    .main__h2-juegos-gratuitos {
+        font-size: 2em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .h2__gratuitos {
+        animation: none;
+    }
+
+    .div__carruselDeCaratulas {
+        scroll-behavior: auto;
+    }
+
+    .botonb,
+    .header__a,
+    .picture__caratulas,
+    .pict__caratulas,
+    .picture__b-caratulas,
+    .footer__logo,
+    .picture__imgenlace {
+        transition: none;
+    }
+}

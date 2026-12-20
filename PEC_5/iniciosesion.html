@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Inicia sesión o crea tu cuenta en Gameverse.">
+    <meta property="og:title" content="Gameverse | Inicia sesión">
+    <meta property="og:description" content="Inicia sesión o crea tu cuenta en Gameverse.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://jahansor.com/images/logogameversecirculo.png">
+    <meta property="og:url" content="https://jahansor.com/">
+    <link rel="icon" href="images/logogameversecirculo.png" type="image/png">
+    <title>Gameverse | Inicia sesión</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="preconnect" href="https://www.google.com">
+    <link rel="preload" href="fonts/quanticovdiecinuevelatinregular.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <div class="banner">
+        <section class="banner__section">
+            <picture>
+                <source srcset="images/logogameversecirculo.webp" type="image/webp">
+                <img class="banner__logo" src="images/logogameversecirculo.png" alt="Logo de Gameverse" loading="lazy">
+            </picture>
+            <h1 class="banner__h1">GAMEVERSE</h1>
+            <div class="banner__botones">
+                <a class="botonb" href="centrodeayuda.html" title="Centro de ayuda">Ayuda</a>
+                <a class="botonb" href="iniciosesion.html" title="Inicio de sesión" aria-current="page">Ingresar</a>
+                <div class="div__form">
+                    <form class="buscador" action="/buscar" method="get">
+                        <label class="label__buscador" for="search-input">Buscar</label>
+                        <input type="search" class="search-input" id="search-input" name="q" placeholder="Buscar...">
+                        <button class="boton__buscar" type="submit" title="Buscar juegos">
+                            <svg class="buscador__lupa" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <circle cx="10" cy="10" r="6"></circle>
+                                <line x1="14.5" y1="14.5" x2="21" y2="21"></line>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <header class="header">
+        <nav class="header__nav" aria-label="Navegación principal">
+            <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu-principal"
+                aria-label="Abrir menú">&#9776;</button>
+            <ul class="header__ul" id="menu-principal">
+                <li class="header__li"><a title="Página principal" class="header__a inicio" href="index.html">Inicio</a></li>
+                <li class="header__li"><a title="Juegos por géneros" class="header__a genero" href="generos.html">Géneros</a></li>
+                <li class="header__li"><a title="Juegos gratuitos" class="header__a gratis" href="juegosgratis.html">Gratis</a></li>
+                <li class="header__li"><a title="Biblioteca de tus juegos" class="header__a biblioteca" href="biblioteca.html">Biblioteca</a></li>
+                <li class="header__li"><a title="Carrito de compras" class="header__a carrito" href="carrito.html">Carrito<span
+                            class="carrito__conteo" id="conteo">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main__iniciosesion">
+
+        <div class="div__formulario">
+            <div class="div__cuerpo-formulario">
+                <h2 class="main__h2-inicio">Inicia sesión</h2>
+                <form class="formulario" method="POST" action="/action_page.php">
+
+                    <label for="email">Email</label>
+                    <input class="formulario__campo-de-texto" type="email" id="email" name="email" placeholder="Email" autocomplete="email" required>
+
+                    <label for="password">Contraseña</label>
+                    <input class="formulario__campo-de-texto" type="password" id="password" name="password" placeholder="Contraseña" autocomplete="current-password" required>
+
+                    <div class="botones__in-se">
+                        <button class="formulario__boton" type="submit" value="inicio" title="Iniciar sesión">Iniciar</button>
+                        <a title="Ingresa si olvidaste la contraseña" href="#">Olvidé mi contraseña</a>
+                        <button class="formulario__boton" type="submit" value="Crear" title="Crear cuenta">Crear</button>
+                    </div>
+                </form>
+
+            </div>
+            <picture>
+                <source srcset="images/marcus_sin_fondo.webp" type="image/webp">
+                <img class="marcusinicia" src="images/marcus_sin_fondo.png" alt="marcus" loading="lazy">
+            </picture>    
+            <picture>
+                <source srcset="images/ittakestwoinicio.webp" type="image/webp">
+                <img class="itt-inicio" src="images/ittakestwoinicio.png" alt="Ittaketwo" loading="lazy">
+            </picture>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer__div footer__informativo">
+            <h2 class="footer__titulo-informacion-legal">INFORMACIÓN.</h2>
+            <a class="footer__enlace" href="#" title="Términos y condiciones">T &amp; C</a>
+            <a class="footer__enlace" href="#" title="Información legal">Info-Legal</a>
+            <a class="footer__enlace" href="#" title="Información sobre nosotros">Info-Gameverse</a>
+            <a class="footer__enlace" href="#" title="Información sobre la tienda">Tienda</a>
+        </div>
+
+        <div class="footer__div derechosreservados">
+            <p class="footer__p">&copy; 2026 - Todos los derechos reservados, las carátulas son usadas tan solo como
+                ejemplo en un proceso de práctica.</p>
+        </div>
+
+        <div class="footer__div logotipo">
+            <h2 class="footer__titulologotipo">GAMEVERSE</h2>
+            <picture>
+                <source srcset="images/logogameversecirculo.webp" type="image/webp">
+                <img class="footer__logo" src="images/logogameversecirculo.png" alt="Logo-Gameverse_footer" loading="lazy">
+            </picture>
+        </div>
+
+        <div class="footer__div redsocial">
+            <h2 class="footer__titulosiguenos">SÍGUENOS</h2>
+            <div class="footer__logoRedSocial">
+                <a class="footer__socialred" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
+                    <picture>
+                        <source srcset="images/instagramwebp.webp" type="image/webp">
+                        <img class="picture__imgenlace" src="images/instagrampng.png" alt="Instagram" title="Instagram" loading="lazy">
+                    </picture>
+                </a>
+
+                <a class="footer__socialred" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook">
+                    <picture>
+                        <source srcset="images/facebookwebp.webp" type="image/webp">
+                        <img class="picture__imgenlace" src="images/facebookpng.png" alt="Facebook" title="Facebook" loading="lazy">
+                    </picture>
+                </a>
+
+                <a class="footer__socialred" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" title="Tiktok" aria-label="Tiktok">
+                    <picture>
+                        <source srcset="images/tiktokwebp.webp" type="image/webp">
+                        <img class="picture__imgenlace" src="images/tiktokpng.png" alt="Tiktok" title="Tiktok" loading="lazy">
+                    </picture>
+                </a>
+
+                <a class="footer__socialred" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" title="Youtube" aria-label="Youtube">
+                    <picture>
+                        <source srcset="images/youtubewebp.webp" type="image/webp">
+                        <img class="picture__imgenlace" src="images/youtubepng.png" alt="YouTube" title="YouTube" loading="lazy">
+                    </picture>
+                </a>
+
+            </div>
+            <iframe class="footer__mapa" title="Mapa de ubicación de Gameverse"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120057.91683416878!2d-102.54535115188663!3d19.890247443138787!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842e8b478ee23d73%3A0x1cf7a02dfaa000ca!2sTangamandapio%2C%20Mich.%2C%20M%C3%A9xico!5e0!3m2!1ses!2ses!4v1793101910237!5m2!1ses!2ses"
+                allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+
+    </footer>
+</body>
+
+</html>
