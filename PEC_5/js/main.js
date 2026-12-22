@@ -31,6 +31,8 @@ let lightbox = null;
 /* Aquí obtenemos los datos del carrito, y con "try" y "catch" 
 evitamos que la página se rompa en caso que "localStorage" esté bloqueado o "JSON" esté dañado. */
 
+
+/* Función para obtener el carrito */
 function obtenerCarrito() {
   try {
     return JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
@@ -39,33 +41,64 @@ function obtenerCarrito() {
   }
 }
 
+/* Función para guardar el carrito */
 function guardarCarrito(carrito) {
   localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
 }
 
+/* FUnción para formatear Euros */
 function formatearEuros(cantidad) {
   return cantidad.toFixed(2) + " €";
 }
 
+/* Función para actualizar el conteo */
 function actualizarConteo() {
   if (!elementos.conteo) return;
   elementos.conteo.textContent = obtenerCarrito().length;
 }
 
+/* Función para añadir un producto al carrito */
 function anadirAlCarrito(producto) {
   const carrito = obtenerCarrito();
-  carrito.push(producto);
+  let productoExistenete = null;
+
+  carrito.forEach((item) => {
+    if (item.nombre === producto.nombre) productoExistenete = item;
+  });
+
+  if (productoExistenete) {
+    productoExistenete.cantidad = (productoExistenete.cantidad || 1) + 1;
+  } else {
+    carrito.push(producto);
+  }
   guardarCarrito(carrito);
   actualizarConteo();
 }
 
+function actualizarConteo() {
+  if (!elementos.conteo) return;
+  let totalJuegos = 0;
+  obtenerCarrito().forEach((producto) => {
+    totalJuegos += producto.cantidad || 1;
+  });
+  elementos.conteo.textContent = totalJuegos;
+}
+
+/* Función para eliminar un producto del carrito */
 function eliminarDelCarrito(indice) {
   const carrito = obtenerCarrito();
-  carrito.splice(indice, 1);
+  const producto = carrito[indice];
+
+  if ((producto.cantidad || 1) > 1) {
+    producto.cantidad = producto.cantidad - 1;
+  } else {
+    carrito.splice(indice, 1);
+  }
   guardarCarrito(carrito);
   mostrarCarrito();
 }
 
+/* Función para leer el producto (caratulas) */
 function leerProductoDeCaratula(botonCesta) {
   const caratula = botonCesta.closest(SELECTOR_CARATULA);
   const imagen = caratula.querySelector("img");
@@ -78,8 +111,7 @@ function leerProductoDeCaratula(botonCesta) {
   };
 }
 
-/* Aquí construimos un artículo en el carrito */
-
+/* Función para crear un artículo en el carrito */
 function crearArticuloCarrito(producto, indice, precioFinal) {
   const articulo = document.createElement("article");
   articulo.classList.add("carrito-juegos");
@@ -96,13 +128,13 @@ function crearArticuloCarrito(producto, indice, precioFinal) {
   const precio = document.createElement("p");
   precio.classList.add("precio");
   precio.textContent = producto.descuento
-    ? formatearEuros(precioFinal) + " (-" + producto.descuento + "%)"
-    : formatearEuros(precioFinal);
+    ? formatearEuros(precioFinal) + " (X" + producto.descuento + ")"
+    :formatearEuros(precioFinal);
 
   const boton = document.createElement("button");
   boton.type = "button";
-  boton.title = "Eliminar juego del carrito";
-  boton.setAttribute("aria-label", "Eliminar " + producto.nombre + " del carrito");
+  boton.title = "Eliminar una unidad del carrito";
+  boton.setAttribute("aria-label", "Eliminar una unidad de " + producto.nombre + " del carrito");
   boton.classList.add("botonEliminarCarrito");
   boton.dataset.indice = indice;
   boton.textContent = "X";
@@ -111,6 +143,7 @@ function crearArticuloCarrito(producto, indice, precioFinal) {
   return articulo;
 }
 
+/* Función para mostrar el producto en el carrito */
 function mostrarCarrito() {
   if (!elementos.listaCarrito) return;
 
@@ -120,10 +153,11 @@ function mostrarCarrito() {
   let ahorroTotal = 0;
 
   carrito.forEach((producto, indice) => {
+    const cantidad = producto.cantidad || 1;
     const ahorroJuego = producto.precio * (producto.descuento || 0) / 100;
     const precioFinal = producto.precio - ahorroJuego;
-    subtotal += producto.precio;
-    ahorroTotal += ahorroJuego;
+    subtotal += producto.precio * cantidad;
+    ahorroTotal += ahorroJuego * cantidad;
     fragmento.append(crearArticuloCarrito(producto, indice, precioFinal));
   });
 
@@ -134,29 +168,29 @@ function mostrarCarrito() {
   actualizarConteo();
 }
 
-/* evento para reproducir un vídeo cuando el cursor se pose sobre la caratula. */
-
+/* Función para reproducir el vídeo al pasar el cursor sobre la carátula. */
 function reproducirVideoHandler(evento) {
   const video = evento.currentTarget.querySelector("video");
-  video.play().catch(() => {});
+  video.play().catch(() => { });
 }
 
+/* Función para que el vídeo se detenga cuando el cursor esté fuera de la carátula */
 function pausarVideoHandler(evento) {
   const video = evento.currentTarget.querySelector("video");
   video.pause();
   video.currentTime = 0;
-} 
-/* Validación del formulario */
+}
+/* Función para validar el envío del formulario */
 function formularioDeAyudaHandler(evento) {
   evento.preventDefault();
   const isValid = areaDeTexto.value.trim().length >= caracterMinimos;
-  errorComentario.hidden = isValid; 
+  errorComentario.hidden = isValid;
   areaDeTexto.classList.toggle("formulario__campo--error", !isValid);
   exitoComentario.hidden = !isValid;
-  if(isValid) formularioAyuda.reset();
+  if (isValid) formularioAyuda.reset();
 }
 
-/* carruseles */
+/* Función para preparar la banda del carrusel de (los juegos) las caratulas */
 function prepararCarruseles() {
   elementos.secciones.forEach((seccion) => {
     const banda = seccion.querySelector(SELECTOR_CARRUSEL);
@@ -164,6 +198,7 @@ function prepararCarruseles() {
   });
 }
 
+/* Función para que el carrusel se desplace al precionar el botón < o > */
 function desplazarCarrusel(boton) {
   const seccion = boton.closest('[class*="main__carrusel"]');
   const banda = carruselDeSeccion.get(seccion);
@@ -176,14 +211,11 @@ function desplazarCarrusel(boton) {
   banda.scrollBy({ left: direccion * desplazamiento, behavior: "smooth" });
 }
 
+
 /* Código para el LightBox */
 
-function cerrarLightboxHandler(evento) {
-  if (!evento.target.closest(".lightbox__img")) {
-    evento.currentTarget.close();
-  }
-}
 
+/* FUnción para crear el Lightbox  */
 function crearLightbox() {
   const dialogo = document.createElement("dialog");
   dialogo.classList.add("lightbox");
@@ -204,12 +236,16 @@ function crearLightbox() {
 
   figura.append(imagen, pie);
   dialogo.append(figura, cerrar);
-  dialogo.addEventListener("click", cerrarLightboxHandler); 
+  dialogo.addEventListener("click", cerrarLightboxHandler);
   document.body.append(dialogo);
 
   lightbox = { dialogo, imagen, pie };
 }
-
+function cerrarLightboxHandler(evento) {
+  if (!evento.target.closest(".lightbox__img")) {
+    evento.currentTarget.close();
+  }
+}
 function abrirLightbox(imagenCaratula) {
   if (!lightbox) crearLightbox();
   lightbox.imagen.src = imagenCaratula.currentSrc || imagenCaratula.src;
@@ -263,7 +299,7 @@ mostrarVideo.forEach((vista) => {
   vista.addEventListener("mouseleave", pausarVideoHandler);
 });
 
-if(formularioAyuda) {
+if (formularioAyuda) {
   formularioAyuda.addEventListener("submit", formularioDeAyudaHandler);
 }
 
